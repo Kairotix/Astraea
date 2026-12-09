@@ -1,0 +1,6 @@
+# Skills are installed globally by Claude (see CLAUDE.md), never committed here.
+.claude/skills/
+.claude/agents/
+.claude/settings.local.json
+.impeccable/
+skills-lock.json
