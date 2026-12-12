@@ -2,7 +2,7 @@
 
 **A ready-made collection of Claude skills for building apps and websites.**
 
-Astraea gathers 49 hand-picked skills from respected builders and designers into one place, so anyone on your team can set them up in a few minutes. You don't need to write code to use it.
+Astraea gathers 50 hand-picked skills from respected builders and designers into one place, so anyone on your team can set them up in a few minutes. You don't need to write code to use it.
 
 ---
 
@@ -24,7 +24,7 @@ Building a good app or website takes many kinds of know-how: clean code, good de
 
 - **Build better-looking screens** with design, color, typography and animation experts.
 - **Keep code clean** by removing messy AI-written code and improving structure.
-- **Catch problems before users do** with reviews, stress tests and phone-to-desktop checks.
+- **Catch problems before users do** with reviews, stress tests, security audits and phone-to-desktop checks.
 - **Think more clearly** with skills that question your plan, explain things and point you to the right tool.
 
 The skills are sorted into four groups. [rule.md](rule.md) explains each group, when to use it, and the easiest commands to start with.
@@ -33,7 +33,7 @@ The skills are sorted into four groups. [rule.md](rule.md) explains each group, 
 | --- | --- | --- |
 | **CODE** | Write, clean and organize code | `/deslop`, `/improve-codebase-architecture` |
 | **HUMAN** | Think, plan and learn alongside Claude | `/grill-me`, `/ask-emil`, `/afk` |
-| **VERIFICATION** | Check and test work before it ships | `/interface-review`, `/viewport-audit`, `/break` |
+| **VERIFICATION** | Check and test work before it ships | `/interface-review`, `/security-audit`, `/break` |
 | **UI** | Design and polish what people see | `/impeccable`, `/better-ui`, `/animate` |
 
 ## Get started
@@ -92,6 +92,7 @@ Update Astraea
 | --- | --- | --- |
 | [cursor/plugins](https://github.com/cursor/plugins) | deslop, thermo-nuclear-code-quality-review, create-verification-skill | Cursor |
 | [cloudflare/oxlint-config](https://github.com/cloudflare/oxlint-config) | migrate-oxlint-config | Cloudflare |
+| [cloudflare/security-audit-skill](https://github.com/cloudflare/security-audit-skill) | security-audit | Cloudflare |
 | [mattpocock/skills](https://github.com/mattpocock/skills) | grill-me, improve-codebase-architecture, plus helpers: grilling, domain-modeling, codebase-design | Matt Pocock |
 | [impeccable.style](https://impeccable.style) | impeccable (with 20+ design commands) | Impeccable |
 | [jakubkrehel/skills](https://github.com/jakubkrehel/skills) | 17 skills: better-ui, better-colors, viewport-audit, afk and more | Jakub Krehel |

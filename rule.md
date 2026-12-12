@@ -88,8 +88,18 @@ If you haven't installed the skills yet, see [README.md](README.md) first.
 | `/review-animations` ✋ | A strict review of the animations in your changes. | `/review-animations` |
 | `/thermo-nuclear-code-quality-review` ✋ | An extremely strict review of code quality: messy logic, giant files, poor structure. | `/thermo-nuclear-code-quality-review` |
 | `/create-verification-skill` ✋ | Builds a custom "test my app like a real user" skill for **your** project, so Claude can open your app, click through it and prove features work. Run it once per project. | `/create-verification-skill` |
+| `/security-audit` | Cloudflare's security checker. Reads your code to find security holes (logins that can be skipped, users seeing each other's data, leaked secrets, risky packages) and writes a report with a fix for each. A second helper double-checks every finding. Can also review just one change. | `/security-audit security audit of ./supabase only, at medium effort` |
 
 **Good habit before launch:** `/interface-review` → `/viewport-audit` → `/break-ui` on your most important screen.
+
+### Tips for `/security-audit`
+
+- **It's big.** A full audit of a medium app takes 1–2.5 hours and uses a lot of Claude: on a Pro plan it won't fit in one 5-hour window. Check **one part at a time**, starting with logins, payments, the database and the server.
+- **Check the plan before saying yes.** Before it starts, it shows how many helpers it will use, how long it will take and what it will cost, and waits for your OK.
+- **Medium or high effort.** Add `at medium effort` to save time and usage. Use high (the default) for the riskiest parts.
+- **To review just your latest changes:** `/security-audit security review of this branch against main`
+- **Findings are strong clues, not proof.** It reads code but doesn't run it. Confirm each problem before you act. Each run finds about half the problems, so run it twice on important code.
+- **Keep the report private.** It lists holes that aren't fixed yet. Don't post it publicly or commit it to a public repo.
 
 ---
 
@@ -199,6 +209,7 @@ Follow these step by step. Each line is one message to Claude.
 /viewport-audit
 /break-ui the most important screen
 /better-accessibility check the whole site
+/security-audit security audit of the login and database code only
 ```
 
 ### 🧹 After Claude wrote a lot of code
@@ -238,6 +249,7 @@ The [skills.sh](https://skills.sh) security scanners raised warnings on a few sk
 | `improve-codebase-architecture` | Critical | Reads your project's code and Git history. Its report page loads two public web libraries (Tailwind and Mermaid) to draw diagrams. |
 | `create-verification-skill` | Medium | Writes a new skill into your project and starts your app to test it. |
 | `afk` | Medium | Runs unattended for hours and makes changes, but only on a separate local branch. Review its report before keeping anything. |
+| `security-audit` | Critical | Reads all your code, including any passwords or keys written in it, to look for leaks. It starts many helper agents, and asks before it does. The "Critical" warning is about a setting for a different tool (Codex), not Claude. In CI (automatic checks on GitHub), only run it on changes from people you trust. |
 
 **Good habits:**
 

@@ -14,11 +14,11 @@ The people using this repo are often **not technical**. Talk to them in plain wo
 
 Skills are installed **globally** (for the whole computer, in `~/.claude/skills/`), so they work in every project, not just this folder.
 
-Expected skill folders in `~/.claude/skills/` (49):
+Expected skill folders in `~/.claude/skills/` (50):
 
 ```text
 deslop  thermo-nuclear-code-quality-review  create-verification-skill
-migrate-oxlint-config
+migrate-oxlint-config  security-audit
 grill-me  grilling  domain-modeling  codebase-design  improve-codebase-architecture
 impeccable
 afk  better-accessibility  better-colors  better-interface  better-layout  better-motion
@@ -53,24 +53,28 @@ npx -y skills add https://github.com/cursor/plugins --full-depth --skill deslop 
 # 2. Cloudflare: lint setup
 npx -y skills add https://github.com/cloudflare/oxlint-config --full-depth --skill migrate-oxlint-config -g -a claude-code -y
 
-# 3. Matt Pocock: planning interviews and architecture (grilling, domain-modeling and codebase-design are helpers the other two need)
+# 3. Cloudflare: security audit of a codebase or of one change
+npx -y skills add https://github.com/cloudflare/security-audit-skill --skill security-audit -g -a claude-code --copy -y
+
+# 4. Matt Pocock: planning interviews and architecture (grilling, domain-modeling and codebase-design are helpers the other two need)
 npx -y skills add https://github.com/mattpocock/skills --full-depth --skill grill-me --skill grilling --skill domain-modeling --skill codebase-design --skill improve-codebase-architecture -g -a claude-code -y
 
-# 4. Jakub Krehel: interface design, reviews, audits (all skills)
+# 5. Jakub Krehel: interface design, reviews, audits (all skills)
 npx -y skills add jakubkrehel/skills --skill '*' -g -a claude-code -y
 
-# 5. Emil Kowalski: animation, motion, UI craft (all skills)
+# 6. Emil Kowalski: animation, motion, UI craft (all skills)
 npx -y skills@latest add emilkowalski/skills --skill '*' -g -a claude-code -y
 
-# 6. Impeccable: design skill plus its automatic design checks (hooks)
+# 7. Impeccable: design skill plus its automatic design checks (hooks)
 npx -y impeccable install --providers=claude --scope=global --yes
 ```
 
 Notes:
 
-- `--full-depth` is required for the Cursor, Cloudflare and Matt Pocock repos. Without it, some skills are not found.
+- `--full-depth` is required for the Cursor, Cloudflare oxlint and Matt Pocock repos. Without it, some skills are not found. The security-audit repo doesn't need it.
 - `-g` installs for the whole computer. `-a claude-code` installs for Claude Code only.
-- Command 6 also adds Impeccable's design checks (hooks) to the person's global Claude settings. Before running it, tell them: *"This last step also turns on Impeccable's design checks, which look over design changes and flag common mistakes."*
+- Command 3 uses `--copy` because Cloudflare asks for a real copy of the skill, not a link to it, so the skill can't change in the middle of an audit.
+- Command 7 also adds Impeccable's design checks (hooks) to the person's global Claude settings. Before running it, tell them: *"This last step also turns on Impeccable's design checks, which look over design changes and flag common mistakes."*
 - In each new app or website folder, Impeccable works best after `/impeccable init`, which saves what the product is about. The person runs that in their app folder, not in this one.
 
 ## Update
